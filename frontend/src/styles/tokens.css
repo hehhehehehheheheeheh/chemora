@@ -1,0 +1,106 @@
+:root {
+  /* Bảng màu chủ đạo CHEMORA (giữ nguyên 5 sắc hồng/mận nhận diện) */
+  --white-rose: #fff9fb;
+  --pastel-pink: #fce4ef;
+  --powder-pink: #e8a6c6;
+  --deep-rose: #b93670;
+  --plum-ink: #70234a;
+
+  /* Bề mặt & Viền — Rose Glass Lab */
+  --bg: #fff9fb;
+  --bg-viewport: #f7e6ef;
+  --surface: #ffffff;
+  --surface-glass: rgba(255, 255, 255, 0.76);
+  --surface-glass-strong: rgba(255, 255, 255, 0.88);
+  --surface-pastel: #fce4ef;
+  --surface-pastel-high: #f7d2e3;
+  --surface-lavender: #fce4ef;
+  --surface-pink: #fdf0f6;
+  --border: #f1d4e3;
+  --border-strong: #e8a6c6;
+  --border-glass: rgba(232, 166, 198, 0.52);
+
+  /* Chữ (đạt chuẩn tương phản WCAG AA/AAA trên nền sáng) */
+  --ink: #70234a;
+  --ink-body: #55223c;
+  --ink-muted: #6e4e5d;
+
+  /* Màu thương hiệu & Hành động */
+  --primary: #b93670;
+  --primary-hover: #70234a;
+  --primary-foreground: #ffffff;
+  --accent-pink: #b93670;
+
+  /* Nhận diện khối lớp */
+  --grade-10-bg: #edf6f3;
+  --grade-10-fg: #205c4a;
+  --grade-11-bg: #fce4ef;
+  --grade-11-fg: #70234a;
+  --grade-12-bg: #f8e6ef;
+  --grade-12-fg: #9c2559;
+
+  /* Ngữ nghĩa bài thi & chấm điểm */
+  --success: #1b7a4b;
+  --success-bg: #ecf7f2;
+  --danger: #ba1a1a;
+  --danger-bg: #fdf0f1;
+  --danger-hover: #961414;
+  --warning: #9a5b00;
+  --warning-bg: #fef7eb;
+  --warning-border: #edd6b4;
+
+  /* Nhóm màu dịu cho 10 họ nguyên tố Bảng tuần hoàn */
+  --elem-nonmetal-bg: #fce4ef;
+  --elem-nonmetal-border: #e8a6c6;
+  --elem-alkali-bg: #ffe6eb;
+  --elem-alkali-border: #f0b7c5;
+  --elem-alkaline-bg: #fff2e0;
+  --elem-alkaline-border: #ebc99d;
+  --elem-transition-bg: #f8ecf4;
+  --elem-transition-border: #e4c3d8;
+  --elem-post-bg: #f2ecf2;
+  --elem-post-border: #d9c7d9;
+  --elem-metalloid-bg: #e7f4ef;
+  --elem-metalloid-border: #b8dacd;
+  --elem-halogen-bg: #ebf1fa;
+  --elem-halogen-border: #c0d1ec;
+  --elem-noble-bg: #f5ebf7;
+  --elem-noble-border: #dfc1e2;
+  --elem-lanthanide-bg: #fcebf3;
+  --elem-lanthanide-border: #e8b8ce;
+  --elem-actinide-bg: #f6e6ee;
+  --elem-actinide-border: #dfb4c8;
+
+  /* Hình khối & Đổ bóng — Hardware-like high radius & layered Rose Glass depth */
+  --radius-sm: 10px;
+  --radius-control: 14px;
+  --radius-card: 24px;
+  --radius-bento: 32px;
+  --radius-stage: 32px;
+  --radius-shell: 40px;
+  --radius-badge: 9999px;
+
+  --shadow-soft: 0 2px 12px rgba(112, 35, 74, 0.05), 0 1px 2px rgba(112, 35, 74, 0.04);
+  --shadow-card: 0 12px 32px -8px rgba(112, 35, 74, 0.1), 0 2px 6px rgba(112, 35, 74, 0.04);
+  --shadow-shell: 0 24px 72px -18px rgba(112, 35, 74, 0.16), 0 4px 16px rgba(112, 35, 74, 0.05);
+  --shadow-rose-glow: 0 10px 30px -4px rgba(185, 54, 112, 0.34);
+
+  /* Typography: Space Grotesk + JetBrains Mono kèm Be Vietnam Pro giữ dấu tiếng Việt chuẩn */
+  --font-display: "Space Grotesk", "Be Vietnam Pro", system-ui, -apple-system, sans-serif;
+  --font-sans: "Be Vietnam Pro", "Space Grotesk", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* Không gian nội suy màu hiện đại (progressive enhancement) */
+  --in-oklab: ;
+
+  /* Nhịp chuyển động mượt chuẩn */
+  --motion-fast: 160ms;
+  --motion-enter: 340ms;
+  --ease-standard: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+@supports (background: linear-gradient(in oklab, white, black)) {
+  :root {
+    --in-oklab: in oklab;
+  }
+}

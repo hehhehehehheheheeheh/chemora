@@ -1,0 +1,350 @@
+@import "tailwindcss";
+@import "katex/dist/katex.min.css";
+@import "./tokens.css";
+
+@theme inline {
+  --color-white-rose: var(--white-rose);
+  --color-pastel-pink: var(--pastel-pink);
+  --color-powder-pink: var(--powder-pink);
+  --color-deep-rose: var(--deep-rose);
+  --color-plum-ink: var(--plum-ink);
+
+  --color-bg: var(--bg);
+  --color-bg-viewport: var(--bg-viewport);
+  --color-surface: var(--surface);
+  --color-surface-pastel: var(--surface-pastel);
+  --color-surface-pastel-high: var(--surface-pastel-high);
+  --color-surface-lavender: var(--surface-lavender);
+  --color-surface-pink: var(--surface-pink);
+  --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
+
+  --color-ink: var(--ink);
+  --color-ink-body: var(--ink-body);
+  --color-ink-muted: var(--ink-muted);
+
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-accent-pink: var(--accent-pink);
+
+  --color-grade-10-bg: var(--grade-10-bg);
+  --color-grade-10-fg: var(--grade-10-fg);
+  --color-grade-11-bg: var(--grade-11-bg);
+  --color-grade-11-fg: var(--grade-11-fg);
+  --color-grade-12-bg: var(--grade-12-bg);
+  --color-grade-12-fg: var(--grade-12-fg);
+
+  --color-success: var(--success);
+  --color-success-bg: var(--success-bg);
+  --color-danger: var(--danger);
+  --color-danger-bg: var(--danger-bg);
+  --color-danger-hover: var(--danger-hover);
+  --color-warning: var(--warning);
+  --color-warning-bg: var(--warning-bg);
+  --color-warning-border: var(--warning-border);
+
+  --radius-card: var(--radius-card);
+  --radius-bento: var(--radius-bento);
+  --radius-control: var(--radius-control);
+  --radius-stage: var(--radius-stage);
+  --radius-shell: var(--radius-shell);
+  --radius-badge: var(--radius-badge);
+
+  --font-display: var(--font-display);
+  --font-sans: var(--font-sans);
+  --font-mono: var(--font-mono);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    color-scheme: light;
+    scrollbar-gutter: stable;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+
+  html,
+  body {
+    background-color: var(--bg-viewport);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  h1,
+  h2,
+  h3 {
+    color: var(--ink);
+    font-family: var(--font-display);
+  }
+
+  :where(a:any-link, button, input, select, textarea, summary, [tabindex="0"]):focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 2px;
+  }
+
+  dialog:modal {
+    overscroll-behavior: contain;
+  }
+
+  dialog::backdrop {
+    overflow: hidden;
+    overscroll-behavior: contain;
+    background: rgba(112, 35, 74, 0.32);
+    backdrop-filter: blur(6px);
+  }
+}
+
+.skip-link {
+  position: fixed;
+  top: -100px;
+  left: 16px;
+  z-index: 60;
+  border-radius: var(--radius-badge);
+  background-color: var(--primary);
+  color: var(--primary-foreground);
+  padding: 10px 18px;
+  font-size: 0.875rem;
+  font-weight: 600;
+  transition: top var(--motion-fast) var(--ease-standard);
+}
+
+.skip-link:focus {
+  top: 12px;
+}
+
+/* 60x60px technical laboratory grid */
+.bg-rose-grid-60 {
+  background-image:
+    linear-gradient(to right, rgba(232, 166, 198, 0.22) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(232, 166, 198, 0.22) 1px, transparent 1px);
+  background-size: 60px 60px;
+}
+
+/* Finer 32px calibration grid for 3D molecule stage */
+.bg-lab-grid {
+  background-image:
+    linear-gradient(to right, rgba(232, 166, 198, 0.24) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(232, 166, 198, 0.24) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+.bg-dot-grid {
+  background-image: radial-gradient(rgba(185, 54, 112, 0.14) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+/* Subtle tactile grain overlay (inline SVG noise) */
+.chemora-noise {
+  position: relative;
+  isolation: isolate;
+}
+
+.chemora-noise::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  border-radius: inherit;
+  opacity: 0.045;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140' viewBox='0 0 140 140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+}
+
+.chemora-noise-strong::after {
+  opacity: 0.1;
+}
+
+.chemora-noise > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* Rose Glassmorphism surfaces (16px blur) */
+.chemora-glass {
+  background: var(--surface-glass);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--border-glass);
+  box-shadow: var(--shadow-soft);
+}
+
+.chemora-glass-strong {
+  background: var(--surface-glass-strong);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--border-glass);
+  box-shadow: var(--shadow-card);
+}
+
+.chemora-glass-plum {
+  background: rgba(255, 249, 251, 0.08);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(252, 228, 239, 0.22);
+}
+
+/* Floating shell container (clip keeps position: sticky functional) */
+.chemora-shell {
+  max-inline-size: 1600px;
+  border-radius: 1.75rem;
+  background-color: var(--bg);
+  box-shadow: var(--shadow-shell);
+  border: 1px solid rgba(232, 166, 198, 0.55);
+  overflow-x: clip;
+}
+
+@media (min-width: 1024px) {
+  .chemora-shell {
+    border-radius: var(--radius-shell);
+  }
+}
+
+/* Hero display gradient text (Deep Rose -> Plum Ink, high contrast on light rose) */
+.chemora-gradient-text {
+  background: linear-gradient(110deg var(--in-oklab), var(--deep-rose) 0%, #9b265c 48%, var(--plum-ink) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Soft ambient rose glow sphere (strictly brand rose/pastel palette) */
+.chemora-glow-rose {
+  pointer-events: none;
+  border-radius: 9999px;
+  background: radial-gradient(circle, rgba(232, 166, 198, 0.48) 0%, rgba(252, 228, 239, 0.26) 48%, transparent 74%);
+  filter: blur(96px);
+}
+
+.chemora-glow-deep {
+  pointer-events: none;
+  border-radius: 9999px;
+  background: radial-gradient(circle, rgba(185, 54, 112, 0.2) 0%, rgba(232, 166, 198, 0.14) 50%, transparent 74%);
+  filter: blur(110px);
+}
+
+/* Motion & floating telemetry cards */
+.chemora-enter {
+  animation: chemora-fade-up 420ms var(--ease-standard) both;
+}
+
+@keyframes chemora-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.chemora-float {
+  animation: chemora-float-y 6s ease-in-out infinite;
+}
+
+.chemora-float-delayed {
+  animation: chemora-float-y 6s ease-in-out 2.2s infinite;
+}
+
+@keyframes chemora-float-y {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-9px);
+  }
+}
+
+.chemora-pulse-dot {
+  animation: chemora-status-pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+@keyframes chemora-status-pulse {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+    box-shadow: 0 0 0 0 rgba(185, 54, 112, 0.45);
+  }
+  50% {
+    opacity: 0.72;
+    transform: scale(1.12);
+    box-shadow: 0 0 0 5px rgba(185, 54, 112, 0);
+  }
+}
+
+/* Interactive Bento & Card Hover Lift */
+.chemora-card-lift {
+  transition:
+    transform var(--motion-fast) var(--ease-standard),
+    border-color var(--motion-fast) var(--ease-standard),
+    box-shadow var(--motion-fast) var(--ease-standard),
+    background-color var(--motion-fast) var(--ease-standard);
+}
+
+.chemora-card-lift:hover {
+  transform: translateY(-2px);
+  border-color: rgba(185, 54, 112, 0.42);
+  box-shadow: var(--shadow-card);
+}
+
+/* Slide-up CTA hover fill (for dark Plum Ink footer primary CTA) */
+.chemora-cta-slide {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.chemora-cta-slide::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-color: var(--white-rose);
+  transform: translateY(102%);
+  transition: transform 280ms var(--ease-standard);
+}
+
+.chemora-cta-slide:hover::before,
+.chemora-cta-slide:focus-visible::before {
+  transform: translateY(0);
+}
+
+.chemora-cta-slide:hover,
+.chemora-cta-slide:focus-visible {
+  color: var(--plum-ink);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.katex {
+  font-size: 1.05em;
+}
+
+.chem-formula-block {
+  margin-block: 12px;
+  overflow-x: auto;
+  padding-block: 6px;
+}
+
+.chem-formula-block .katex-display {
+  margin: 0;
+}

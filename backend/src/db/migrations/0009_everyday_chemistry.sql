@@ -1,0 +1,1 @@
+ALTER TABLE `lessons` ADD `lesson_kind` text DEFAULT 'curriculum' NOT NULL;

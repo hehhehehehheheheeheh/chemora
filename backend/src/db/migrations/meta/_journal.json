@@ -1,0 +1,76 @@
+{
+  "version": "7",
+  "dialect": "sqlite",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "6",
+      "when": 1797733249799,
+      "tag": "0000_init_chemora_sqlite",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "6",
+      "when": 1797735651254,
+      "tag": "0001_student_accounts_and_progress",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "6",
+      "when": 1797737876452,
+      "tag": "0002_account_usernames",
+      "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "6",
+      "when": 1797768022198,
+      "tag": "0003_staff_password_change",
+      "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "6",
+      "when": 1797771424677,
+      "tag": "0004_three_roles_workspaces",
+      "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "6",
+      "when": 1797858025631,
+      "tag": "0005_learning_foundation",
+      "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "6",
+      "when": 1797858933820,
+      "tag": "0006_personalization_quizzes",
+      "breakpoints": true
+    },
+    {
+      "idx": 7,
+      "version": "6",
+      "when": 1797859655116,
+      "tag": "0007_chemora_lab_results",
+      "breakpoints": true
+    },
+    {
+      "idx": 8,
+      "version": "6",
+      "when": 1797860312981,
+      "tag": "0008_classes_and_assignments",
+      "breakpoints": true
+    },
+    {
+      "idx": 9,
+      "version": "6",
+      "when": 1797861138473,
+      "tag": "0009_everyday_chemistry",
+      "breakpoints": true
+    }
+  ]
+}
